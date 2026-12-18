@@ -1,0 +1,80 @@
+{
+  "engine": "strata-0.1.78",
+  "exe": "@runtime/bin/strata.exe",
+  "log": "@data/logs/qwen4-v9-128k-engine.log",
+  "args": [
+    "--pack",
+    "@data/prepared/pack-trunk40",
+    "--native",
+    "@data/prepared/qwen4-35b-a3b-trunk40.gguf",
+    "--native-dense-gguf",
+    "@data/prepared/qwen4-35b-a3b-trunk40.gguf",
+    "--ple-gguf",
+    "@data/weights/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf",
+    "--expert-profile",
+    "@data/prepared/expert-profile.bin",
+    "--expert-cache",
+    "auto",
+    "--prefill",
+    "auto",
+    "--ple-io",
+    "mmap",
+    "--gpu",
+    "0",
+    "--kv",
+    "q4_0",
+    "--max-context",
+    "131072",
+    "--kv-grow",
+    "--mtp",
+    "@data/prepared/mtp-rt-iq4xs",
+    "--spec",
+    "3",
+    "--vram-reserve-mib",
+    "1536",
+    "--spec-min-p",
+    "0.5",
+    "--expert-cache-per-layer",
+    "--pool-workers",
+    "10"
+  ],
+  "gpu": [
+    0
+  ],
+  "host": "127.0.0.1",
+  "port": 8080,
+  "idle_unload_s": 300,
+  "tokenizer": "@data/prepared/pack-trunk40/tokenizer",
+  "model_name": "qwen4-35b-a3b-iq4xs",
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "env": {
+    "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+    "STRATA_L3_PF": "0",
+    "STRATA_KI7": "1016",
+    "STRATA_KI8": "2128",
+    "STRATA_TOPK_SPLIT": "1",
+    "STRATA_SELECT_TWO_PASS": "1",
+    "STRATA_ATTN_MERGE_V2": "1"
+  },
+  "vision": {
+    "exe": "@runtime/bin/strata-vision.exe",
+    "log": "@data/logs/qwen4-v9-128k-vision.log",
+    "mmproj": "@data/weights/mmproj-BF16.gguf",
+    "model": "@data/prepared/qwen4-35b-a3b-trunk40.gguf",
+    "gpu": false,
+    "max_tokens": 300,
+    "threads": 28
+  },
+  "notes": {
+    "profile": "V9 parameters / q4_0 / 128K",
+    "kv": "q4_0 + --kv-grow",
+    "mtp": "spec 3",
+    "cpu_moe": "auto, reserve 1536 MiB",
+    "binary": "V9 KI29"
+  },
+  "slot_save_path": "@data/sessions/v9-q40-128k"
+}
